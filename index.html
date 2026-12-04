@@ -3,47 +3,89 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>YSY Task - Gana Recompensas</title>
-  <meta name="ppck-ver" content="e53a67543a88e0d52b067fe0cf0f4139" />
+  <title>YSY Task - Excelencia y Recompensas</title>
   
-  <!-- TU SCRIPT DE POPADS SE MANTIENE AQUÍ -->
-  <script async src="https://cdn.okiksdelivery.com/assets/js/axm.min.js"
-        data-wid="b275f369-7ca2-495f-bd2a-11713e78b81f" data-format="pops"></script>
+  <!-- SCRIPT OFICIAL DE BITCOTASKS -->
+  <script src="https://bitcotasks.com/popad.min.js?pub=ODIyMDM=&f=4&t=1"></script>
+
+  <!-- Fuentes elegantes de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --gold: #d4af37;
+      --gold-light: #fdf5e6;
+      --gold-dark: #b5952f;
+      --white-pure: #ffffff;
+      --bg-light: #f8f9fa;
+      --text-dark: #2c3e50;
+      --text-muted: #7f8c8d;
+      --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+      --shadow-gold: 0 4px 15px rgba(212, 175, 55, 0.3);
+    }
+
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    
     body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background: #0f172a;
-      color: #e2e8f0;
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg-light);
+      color: var(--text-dark);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       padding: 20px;
+      position: relative;
+      overflow-x: hidden;
     }
-    
-    /* Barra superior de saldo */
+
+    /* Fondo con brillo sutil */
+    body::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 60%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Barra superior de saldo estilo tarjeta de crédito */
     .top-bar {
       width: 100%;
       max-width: 600px;
-      background: #1e293b;
-      padding: 15px 20px;
-      border-radius: 12px;
+      background: linear-gradient(135deg, var(--white-pure), #fdfcf8);
+      padding: 20px 25px;
+      border-radius: 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
-      border: 1px solid #334155;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+      margin-bottom: 30px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255,255,255,0.8);
+      position: relative;
+      overflow: hidden;
     }
-    .balance { font-size: 1.2em; font-weight: bold; color: #4ade80; }
+    
+    .top-bar::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .balance-label { font-size: 0.75em; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); }
+    .balance { font-family: 'Playfair Display', serif; font-size: 1.8em; font-weight: 600; color: var(--gold-dark); }
+    
     .user-avatar { 
-      width: 40px; height: 40px; 
-      background: #3b82f6; 
-      border-radius: 10px; 
+      width: 45px; height: 45px; 
+      background: linear-gradient(135deg, var(--gold), #f3e5ab); 
+      border-radius: 50%; 
       display: flex; align-items: center; justify-content: center; 
-      font-size: 0.85em; font-weight: bold; color: white;
+      font-size: 0.9em; font-weight: bold; color: var(--white-pure);
+      box-shadow: var(--shadow-gold);
     }
 
     .container {
@@ -57,90 +99,157 @@
       margin-bottom: 30px;
     }
     .brand-header h1 {
-      font-size: 2em;
-      color: #f8fafc;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8em;
+      color: var(--text-dark);
       margin-bottom: 5px;
       letter-spacing: 1px;
     }
+    .brand-header h1 span { color: var(--gold); }
     .brand-header p {
-      color: #94a3b8;
-      font-size: 1em;
+      color: var(--text-muted);
+      font-size: 0.9em;
+      text-transform: uppercase;
+      letter-spacing: 3px;
     }
 
     /* Tarjeta de Tarea */
     .task-card {
-      background: #1e293b;
-      border: 1px solid #334155;
+      background: var(--white-pure);
+      border: 1px solid rgba(212, 175, 55, 0.2);
       border-radius: 16px;
-      padding: 25px;
-      margin-bottom: 20px;
-      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      margin-bottom: 25px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .task-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08), var(--shadow-gold);
     }
     
     .task-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 15px;
+      margin-bottom: 20px;
     }
-    .task-title { font-size: 1.3em; font-weight: 600; color: #f8fafc; }
+    .task-title { font-family: 'Playfair Display', serif; font-size: 1.4em; font-weight: 600; color: var(--text-dark); }
     .reward-badge {
-      background: rgba(74, 222, 128, 0.1);
-      color: #4ade80;
-      padding: 5px 12px;
+      background: var(--gold-light);
+      color: var(--gold-dark);
+      padding: 6px 15px;
       border-radius: 20px;
-      font-weight: bold;
+      font-weight: 700;
       font-size: 0.9em;
-      border: 1px solid rgba(74, 222, 128, 0.3);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      letter-spacing: 0.5px;
     }
 
-    .task-desc { color: #94a3b8; font-size: 0.95em; margin-bottom: 25px; line-height: 1.5; }
+    .task-desc { color: var(--text-muted); font-size: 0.95em; margin-bottom: 30px; line-height: 1.6; }
 
-    /* Botón de Acción */
+    /* Botón de Acción Premium */
     .btn-action {
-      background: linear-gradient(90deg, #3b82f6, #2563eb);
-      color: white;
+      background: linear-gradient(135deg, var(--gold), #e5c158);
+      color: var(--white-pure);
       border: none;
-      padding: 16px 30px;
-      font-size: 1.1em;
-      border-radius: 10px;
+      padding: 18px 30px;
+      font-size: 1.05em;
+      border-radius: 50px;
       cursor: pointer;
       font-weight: 600;
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 1px;
       width: 100%;
-      transition: all 0.2s;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-action::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: left 0.5s ease;
     }
     .btn-action:hover {
-      background: linear-gradient(90deg, #2563eb, #1d4ed8);
       transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.6);
+    }
+    .btn-action:hover::before {
+      left: 100%;
     }
     
     /* Estado de carga del botón */
-    .btn-action.loading {
-      background: #475569;
-      cursor: wait;
-    }
-    .btn-action.success {
-      background: #16a34a;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.4);
-    }
+    .btn-action.loading { background: #bdc3c7; box-shadow: none; cursor: wait; }
+    .btn-action.success { background: #27ae60; box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4); }
 
-    /* Sección de información inferior */
-    .info-footer {
-      margin-top: 20px;
+    /* Sección de bienvenida */
+    .welcome-banner {
+      background: var(--white-pure);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 16px;
+      padding: 30px;
+      text-align: left;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+    .welcome-banner h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--text-dark);
+      font-size: 1.4em;
+      margin-bottom: 15px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      padding-bottom: 10px;
+    }
+    .welcome-banner p {
+      color: var(--text-muted);
+      font-size: 0.95em;
+      line-height: 1.7;
+      margin-bottom: 15px;
+    }
+    .welcome-banner .highlight-text {
+      color: var(--gold-dark); 
+      font-weight: 600;
+      font-size: 1em;
+    }
+    .btn-more {
+      display: inline-block;
+      background: transparent;
+      color: var(--gold-dark);
+      border: 1px solid var(--gold);
+      padding: 12px 25px;
+      border-radius: 50px;
+      text-decoration: none;
       font-size: 0.85em;
-      color: #64748b;
-      text-align: center;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+    .btn-more:hover {
+      background: var(--gold);
+      color: var(--white-pure);
     }
 
+    /* Footer */
+    .info-footer {
+      margin-top: 30px;
+      font-size: 0.8em;
+      color: var(--text-muted);
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
   </style>
 </head>
 <body>
 
-  <!-- Barra superior con el nuevo nombre -->
+  <!-- Barra superior con el nombre YSY -->
   <div class="top-bar">
     <div>
-      <div style="font-size: 0.8em; color: #94a3b8;">Balance YSY</div>
+      <div class="balance-label">Balance Exclusivo</div>
       <div class="balance" id="balanceDisplay">$0.00</div>
     </div>
     <div class="user-avatar">YSY</div>
@@ -150,63 +259,72 @@
     
     <!-- Encabezado de marca -->
     <div class="brand-header">
-      <h1>YSY Task</h1>
-      <p>Completa tareas y gana recompensas</p>
+      <h1>YSY <span>Task</span></h1>
+      <p>Distinción & Recompensas</p>
     </div>
 
-    <!-- Tarjeta de Tarea PTC -->
+    <!-- Tarjeta de Tarea Premium -->
     <div class="task-card">
       <div class="task-header">
-        <span class="task-title">Tarea Disponible</span>
-        <span class="reward-badge">+$0.005</span>
+        <span class="task-title">Tarea Exclusiva</span>
+        <span class="reward-badge">+$0.005 USD</span>
       </div>
       <p class="task-desc">
-        Haz clic en el botón de abajo para ver el anuncio y recibir tu recompensa. 
-        Debes esperar a que termine el temporizador para poder reclamar.
+        Desbloquea tu recompensa haciendo clic en el botón inferior. 
+        Nuestro sistema verificará tu visualización y acreditará los fondos de inmediato.
       </p>
       
-      <!-- Botón que simula la acción -->
       <button class="btn-action" id="actionBtn" onclick="startTask()">
-        Ver Anuncio y Ganar
+        Reclamar Recompensa
       </button>
     </div>
 
-    <!-- Información extra -->
+    <!-- Nueva sección de bienvenida y ofertas -->
+    <div class="welcome-banner">
+      <h3>Una Experiencia Integral</h3>
+      <p>Entra al enlace y descubre las decenas de formas que te ofrecemos para ganar. Nuestra empresa cuenta con bonos exclusivos, campañas y ofertas por temporadas. <strong>¡Mantente al tanto! ¿Qué esperas?</strong></p>
+      <p class="highlight-text">Somos un servicio integral de asesoría, ejecución y arquitectura digital para diferentes servicios. También ofrecemos que puedas generar ingresos de diferentes formas y métodos. Te esperamos.</p>
+      <a href="#" class="btn-more">Descubrir Más Beneficios</a>
+    </div>
+
+    <!-- Footer -->
     <div class="info-footer">
-      <p>Las recompensas se acreditan instantáneamente.</p>
-      <p>© 2026 YSY Task. Todos los derechos reservados.</p>
+      <p>© 2026 YSY Company. Todos los derechos reservados.</p>
     </div>
 
   </div>
 
   <script>
-    // Lógica para simular la tarea
+    // Lógica para simular la tarea y actualizar el saldo
     let currentBalance = 0.00;
     const rewardAmount = 0.005;
     const btn = document.getElementById('actionBtn');
     const balanceDisplay = document.getElementById('balanceDisplay');
 
     function startTask() {
-      btn.textContent = 'Cargando anuncio...';
+      btn.textContent = 'Validando Anuncio...';
       btn.classList.add('loading');
       btn.disabled = true;
 
+      // Simula el tiempo de carga del anuncio de BitcoTasks
       setTimeout(() => {
-        btn.textContent = '¡Recompensa Reclamada!';
+        btn.textContent = '¡Fondos Acreditados!';
         btn.classList.remove('loading');
         btn.classList.add('success');
         
+        // Sumar el saldo
         currentBalance += rewardAmount;
         balanceDisplay.textContent = '$' + currentBalance.toFixed(3);
 
+        // Restaurar el botón
         setTimeout(() => {
-          btn.textContent = 'Ver Siguiente Anuncio';
+          btn.textContent = 'Reclamar Siguiente Recompensa';
           btn.classList.remove('success');
           btn.disabled = false;
         }, 3000);
 
-      }, 2500); 
+      }, 3000); 
     }
   </script>
 </body>
-</html> 
+</html>
